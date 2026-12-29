@@ -8,17 +8,17 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="天津商业大学 · 校园导览">
-  <meta property="og:description" content="查看北辰校区地图，沿路漫游至图书馆，或用 29 秒看《天商一日》。非官方三维演示。">
+  <meta property="og:description" content="打开即看北辰校区三维全景，漫游校园或欣赏《天商一日》。非官方演示。">
   <meta property="og:image" content="https://wujiashuo1-debug.github.io/tjcu-3d-demo/film/cover.jpg">
-  <title>天津商业大学 · 校园导览</title>
+  <title>天津商业大学 · 3D 校园</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNjQgNjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE1IiBmaWxsPSIjMjA1MmE4Ii8+CjxwYXRoIGQ9Ik0xMCAyMiAzMiAxMGwyMiAxMnY0SDEwWm00IDdoNXYxOGgtNXptMTAgMGg1djE4aC01em0xMSAwaDV2MThoLTV6bTEwIDBoNXYxOGgtNXpNOSA1MGg0NnY0SDlaIiBmaWxsPSIjZmZmIi8+Cjwvc3ZnPgo=">
-  <script type="module" src="./entry-H5FTQNPH.js"></script>
+  <script type="module" src="./entry-OI3NO5G7.js"></script>
 </head>
 <body>
-<div id="opening" role="status" style="margin:15vh auto;text-align:center;color:#426085;font:15px system-ui,sans-serif">正在打开校园导览…　<a href="">重新加载</a></div>
+<div id="opening" role="status" style="margin:15vh auto;text-align:center;color:#426085;font:15px system-ui,sans-serif">正在打开校园…　<a href="">重新加载</a></div>
 <noscript>请开启 JavaScript 来浏览校园导览。</noscript>
-<template id="guidePage" data-src="./guide-RJP3WE25.js" data-style="./guide-4FSUGVWF.css">
-<main id="guide" data-mode="browse" data-warm-src="./scene-warm-W66FS7DY.js">
+<template id="guidePage" data-src="./guide-7JPMYR5H.js" data-style="./guide-4FSUGVWF.css">
+<main id="guide" data-mode="browse">
   <header class="mast">
     <button id="brandHome" aria-label="天津商业大学，返回导览首页"><span class="logo" aria-hidden="true"></span></button>
     <h1>北辰校区<small>校园导览</small></h1>
@@ -35,7 +35,7 @@
     </form>
     <nav id="kinds" aria-label="地点分类"></nav>
   </section>
-  <section id="guideMap" aria-label="北辰校区平面示意图" data-state="loading" data-map-src="./guide-map-6W22NAQV.js">
+  <section id="guideMap" aria-label="北辰校区平面示意图" data-state="loading" data-map-src="./guide-map-YXOFPMXX.js">
     <div id="mapStage" tabindex="0" role="region" aria-label="校园地图，可拖动、双指缩放，也可用方向键平移和加减键缩放">
       <canvas id="terrain" aria-hidden="true"></canvas>
       <svg id="overlay" aria-hidden="true">
@@ -44,10 +44,6 @@
       <div id="mapLabels"></div>
     </div>
     <div id="mapState" role="status"><span>正在绘制校园地图…</span><button id="retryMap" hidden>重试地图</button></div>
-    <div id="warmBadge" hidden>
-      <button id="warmInfo" data-scene="3d"><span class="warmRing"></span><span id="warmText"></span></button>
-      <button id="quickWarm" type="button"></button>
-    </div>
     <a id="movieEntry" href="./film/" aria-label="观看 29 秒校园短片《天商一日》">
       <svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#eeddbe"/><path d="M10 7.7v8.6L17 12z" fill="#152d49"/></svg>
       天商一日<span>00:29</span>
@@ -117,32 +113,13 @@
   </aside>
   <footer class="guideFooter">
     <button class="primary openWorld" data-scene="3d"><span data-i="Box"></span>进入 3D 校园<span data-i="ArrowUpRight"></span></button>
-    <small id="footerWarm">地图就绪后自动准备 3D，可随时暂停</small>
+    <small id="footerWarm">点此打开三维地图</small>
   </footer>
 </main>
-<dialog class="guideDialog" id="launch" aria-labelledby="launchTitle">
-  <span class="cube" data-i="Box"></span>
-  <h2 id="launchTitle">进入 3D 校园</h2>
-  <strong id="sceneTarget"></strong>
-  <div id="warmPanel">
-    <div><span id="warmDetail"></span><button id="toggleWarm" type="button"></button></div>
-    <progress id="warmBar" max="100" value="0" aria-label="室外三维资源准备进度"></progress>
-  </div>
-  <p id="warmNote">首次进入三维约需下载 29 MB。室内空间另行加载。</p>
-  <form method="dialog" class="actions">
-    <button value="stay" autofocus>留在导览</button>
-    <button value="open" class="primary" id="confirm3d">进入 3D</button>
-  </form>
-</dialog>
-<dialog class="guideDialog" id="openingScene" aria-labelledby="openingTitle">
-  <h2 id="openingTitle">正在打开 3D 校园…</h2>
-  <p>已准备好的资源会直接使用。</p>
-  <form method="dialog" class="actions"><button id="cancelOpening">取消，留在导览</button></form>
-</dialog>
 <dialog class="guideDialog" id="guideAbout" aria-labelledby="aboutTitle">
   <h2 id="aboutTitle">关于这张地图</h2>
   <p>天津商业大学北辰校区非官方导览。建筑、道路与出入口为示意，施工和通行情况请以学校最新通知及现场指引为准。步行时间按每分钟约 75 米估算。</p>
-  <p>地图参考学校公开资料及 OpenStreetMap 数据。先查地点、看模拟路线，无需使用定位。地图就绪后自动准备室外三维资源。点 3D 入口可暂停，室内按需加载。</p>
+  <p>地图参考学校公开资料及 OpenStreetMap 数据。先查地点、看模拟路线，无需使用定位。点击 3D 入口后才会加载三维地图，室内空间按需加载。</p>
   <div class="sources">
     <a href="https://www.tjcu.edu.cn/index/xywh/xydt.htm" target="_blank" rel="noopener noreferrer">校方平面图 ↗</a>
     <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
@@ -153,7 +130,7 @@
 </dialog>
 
 </template>
-<template id="campusPage" data-deps="./chunk-BSG7RMTV.js ./chunk-QIGB5TNF.js" data-src="./main-UVJXF3V7.js" data-style="./campus-VNYCC3G6.css">
+<template id="campusPage" data-deps="./chunk-BSG7RMTV.js ./chunk-QIGB5TNF.js" data-src="./main-UVJXF3V7.js" data-style="./campus-AX6NZBE2.css">
 <main id="app">
   <canvas id="view" tabindex="0" aria-label="天津商业大学三维地图，拖动平移，右键旋转，滚轮缩放"></canvas>
   <div id="marks"></div>
@@ -172,13 +149,18 @@
     <div id="results" class="glass pop" hidden></div>
     <aside id="selection" class="glass pop" hidden></aside>
     <div id="toolbar">
-      <a class="glass toGuide" id="guideHome" href="./" title="返回轻量校园导览"><span data-i="Map"></span>导览</a>
+      <a class="glass toGuide" id="guideHome" href="./?guide" title="打开二维地图"><span data-i="Map"></span>二维</a>
+      <a class="glass toGuide" id="demoFilm" href="./film/" title="观看《天商一日》"><svg viewBox="0 0 22 22" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="currentColor"/><path d="M9 6.5v9l7-4.5Z" fill="white"/></svg>短片</a>
       <button class="glass" id="time" aria-label="设置光照时间"><span class="sun-icon" data-i="Sun"></span><span id="hour">08:45</span><span data-i="ChevronDown"></span></button>
       <div id="tools" class="glass">
         <button id="layers" title="显示设置" aria-label="显示设置" data-i="Layers"></button>
         <button id="full" title="全屏" aria-label="全屏" data-i="Maximize"></button>
         <button id="info" title="游览帮助与资料来源" aria-label="游览帮助与资料来源" data-i="Info"></button>
       </div>
+      <button id="demoMore" class="glass" type="button" aria-expanded="false" aria-controls="time tools categories guideHome" aria-label="更多工具">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
+      </button>
     </div>
     <div id="settings" class="glass pop" hidden></div>
     <div id="rightRail">
@@ -231,7 +213,7 @@
     <span class="progress"></span>
     <span class="status">正在加载校园</span>
     <span id="zoneProgress" hidden></span>
-    <a id="cancelCampus" class="toGuide" href="./">取消加载，返回导览</a>
+    <a id="cancelCampus" class="toGuide" href="./?guide">切换到二维地图</a>
   </div>
 </main>
 <dialog id="about" class="glass"></dialog>
