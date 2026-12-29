@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1b30">
+<meta name="description" content="29 秒的光影漫游，从天津商业大学主校门到夜色中的湖心亭。非官方三维校园短片。">
+<meta property="og:title" content="天商一日 · 天津商业大学三维校园漫游">
+<meta property="og:description" content="沿着熟悉的路，从清晨走到夜晚。">
+<meta property="og:type" content="video.other">
+<meta property="og:image" content="https://wujiashuo1-debug.github.io/tjcu-3d-demo/film/cover.jpg">
+<meta property="og:video" content="https://wujiashuo1-debug.github.io/tjcu-3d-demo/film/campus.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1080">
+<meta property="og:video:height" content="1920">
+<link rel="icon" href="data:,">
+<title>天商一日 · 天津商业大学三维校园漫游</title>
+<style>
+:root { color-scheme: dark; --gold:#f4d3a0; --caption:#c0c9d5; font-family:"PingFang SC","Microsoft Yahei",sans-serif; color:#fffaf0; background:#09182b; }
+* {box-sizing:border-box}
+body, h1, p {margin:0}
+body{background:radial-gradient(70% 90% at 70% 24%,#243d55 0%,transparent 80%),linear-gradient(145deg,#0c2139 0%,#071526 100%);min-height:100vh;min-height:100svh}
+main{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;gap:clamp(50px,9vw,176px);width:min(1140px,92vw);margin:auto;padding:clamp(24px,5vh,70px) 0}
+article{padding-left:clamp(0px,1vw,15px)}
+.mark{display:flex;align-items:center;gap:14px;color:var(--gold);font-size:15px;letter-spacing:2px}
+.mark svg{width:51px}
+h1{font-family:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;font-weight:600;font-size:clamp(58px,6.85vw,104px);letter-spacing:.095em;line-height:1.4;margin:.36em 0 .21em -.04em}
+p{font-family:"Songti SC","STSong","SimSun",serif;font-size:clamp(18px,1.41vw,22px);line-height:1.95;color:#e5e9ed;letter-spacing:.085em}
+nav {display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:32px}
+a, button {font:inherit;color:inherit; -webkit-tap-highlight-color:transparent}
+a{text-underline-offset:4px}button {cursor:pointer}
+.action{display:inline-flex;gap:10px;min-height:50px;border:0;align-items:center;justify-content:center;border-radius:30px;font-size:15px;text-decoration:none;font-weight:550;background:var(--gold);color:#102338;padding:0 21px;transition:background .15s}
+.action:hover {background:#ffe7c5}
+.action svg{width:17px;height:17px}
+.map{display:inline-flex;gap:9px;align-items:center;color:#fcecd0;font-size:15px;min-height:46px;text-decoration:none}
+.map:hover{text-decoration:underline}
+.map svg{width:19px}
+footer {margin-top:52px;color:var(--caption);font:12px/1.8 system-ui,sans-serif;letter-spacing:.02em}
+footer a{color:inherit}
+aside {position:relative;isolation:isolate;width:min(44vw,48svh,536px);aspect-ratio:9/16;flex:none;background:#0b1425;box-shadow:0 26px 67px #0006,0 0 0 1px #ffefd941;border-radius:16px;overflow:hidden}
+video {position:absolute;inset:0;display:block;background:#0b1425;width:100%;height:100%;object-fit:contain}
+[hidden]{display:none!important}
+.play{border:1px solid #ffefd980;position:absolute;left:50%;top:72%;transform:translate(-50%,-50%);background:#102337e6;color:white;display:flex;align-items:center;gap:9px;min-height:48px;min-width:108px;justify-content:center;white-space:nowrap;padding:0 18px;border-radius:28px;font-size:14px;box-shadow:0 6px 24px #18223030}
+.play svg{width:17px;height:17px;color:var(--gold)}
+.play:hover{background:#142b41}
+:focus-visible{outline:3px solid #fdd59c;outline-offset:4px}
+#error{position:absolute;bottom:70px;left:7%;width:86%;text-align:center;background:#051424ec;color:white;padding:15px;border-radius:14px;font-size:14px;line-height:1.8}
+@media (max-width:740px) and (orientation:portrait), (max-width:540px) {
+ main{padding:max(12px,env(safe-area-inset-top)) 0 max(14px,env(safe-area-inset-bottom));flex-direction:column-reverse;gap:12px;width:100%}
+ article{padding:0 14px;text-align:center}
+ aside{width:min(94vw,calc((100svh - 148px)*9 / 16),490px);min-width:min(214px,89vw);border-radius:12px}
+ .mark,h1,p,.action{display:none}
+ nav {justify-content:center;margin:0}
+ .map{min-height:43px;padding:0 28px;font-size:14px;background:var(--gold);color:#102338;border-radius:26px;font-weight:600}
+ footer{margin-top:10px;font-size:11px;line-height:1.5;letter-spacing:0}
+ footer br{display:none}
+ footer br::after {content:' '}
+ footer a {white-space:nowrap}
+ body.solo aside {width:min(95vw,calc((100svh - 96px)*9 / 16),494px)}
+ body.solo footer{margin-top:2px}
+}
+@media(min-width:541px) and (max-height:550px) and (orientation:landscape) {
+ main{gap:6vw;padding:9px 0}
+ aside{width:52svh;border-radius:9px}
+ .mark{font-size:12px}
+ .mark svg{width:36px}
+ h1{font-size:9.5vh;margin:.26em 0}
+ p{font-size:14px}
+ nav{margin-top:12px;gap:13px}
+ .map,.action{font-size:13px;min-height:40px}
+ .action{padding:0 13px}
+ footer{margin-top:12px;font-size:10px}
+ .play{min-height:40px}
+}
+</style>
+</head>
+<body class="combo">
+<main>
+<article>
+<div class="mark">
+  <svg viewBox="0 0 100 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 32h88M29 39h42M41 46h18M30 32a20 20 0 0 1 40 0M50 2v5M35 6l3 4M23 17l5 3M65 6l-3 4M77 17l-5 3"/><path d="M38 32a12 12 0 0 1 24 0" fill="currentColor"/></svg>
+  天津商业大学 · 三维校园漫游
+</div>
+<h1>天商一日</h1>
+<p>从晨光里的主校门出发，<br>沿林荫路走到湖心亭亮灯。</p>
+<nav>
+ <button type="button" class="action" id="mainPlay"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l13 8-13 8z" fill="currentColor"/></svg><span>播放短片</span></button>
+ <a class="map" href="../">进入校园导览 <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+</nav>
+<footer>天津商业大学北辰校区 · 非官方三维演示<br>
+ <a href="https://www.openstreetmap.org/copyright" rel="noreferrer" target="_blank">© OpenStreetMap contributors</a> · ODbL 1.0</footer>
+</article>
+<aside aria-label="《天商一日》视频播放器">
+ <video src="./campus.mp4" poster="./cover.jpg" playsinline webkit-playsinline x5-playsinline preload="none" controls aria-label="《天商一日》天津商业大学三维校园漫游" width="1080" height="1920"><a href="./campus.mp4">打开 MP4 视频</a></video>
+ <button hidden class="play" type="button" aria-label="播放短片《天商一日》"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l13 8-13 8z" fill="currentColor"/></svg>00:29</button>
+ <div id="error" role="status" hidden>未能在页面中播放。<br><a href="./campus.mp4">直接打开视频</a></div>
+</aside>
+</main>
+<script>
+const video=document.querySelector('video'),play=document.querySelector('.play'),main=document.getElementById('mainPlay'),info=document.getElementById('error')
+video.controls=false
+play.hidden=false
+function openFilm(){
+ if (!video.paused&&!video.ended){video.pause();return}
+ info.hidden=play.hidden=true
+ video.controls=true
+ video.play().catch(e=>{if(e.name!=='AbortError'){play.hidden=false;info.hidden=false}})
+}
+play.onclick=main.onclick=openFilm
+video.addEventListener('click',()=>{if(!video.controls)openFilm()})
+video.addEventListener('play',()=>{play.hidden=true;video.controls=true;main.querySelector('span').textContent='暂停播放';main.querySelector('path').setAttribute('d','M4 2h4v16H4zM12 2h4v16h-4z')})
+video.addEventListener('pause',()=>{main.querySelector('span').textContent=video.ended?'重新播放':'继续播放';main.querySelector('path').setAttribute('d','M4 2l13 8-13 8z')})
+video.addEventListener('ended',()=>{main.querySelector('span').textContent='重新播放'})
+video.addEventListener('error',()=>{info.hidden=false})
+</script>
+</body>
+</html>

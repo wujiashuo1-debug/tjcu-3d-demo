@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#e9f1f6">
+  <meta name="description" content="在浏览器中探索天津商业大学北辰校区。漫游校园建筑、双子湖与教学生活空间。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="天津商业大学 · 校园导览">
+  <meta property="og:description" content="查看北辰校区地图，沿路漫游至图书馆，或用 29 秒看《天商一日》。非官方三维演示。">
+  <meta property="og:image" content="https://wujiashuo1-debug.github.io/tjcu-3d-demo/film/cover.jpg">
+  <title>天津商业大学 · 校园导览</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNjQgNjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE1IiBmaWxsPSIjMjA1MmE4Ii8+CjxwYXRoIGQ9Ik0xMCAyMiAzMiAxMGwyMiAxMnY0SDEwWm00IDdoNXYxOGgtNXptMTAgMGg1djE4aC01em0xMSAwaDV2MThoLTV6bTEwIDBoNXYxOGgtNXpNOSA1MGg0NnY0SDlaIiBmaWxsPSIjZmZmIi8+Cjwvc3ZnPgo=">
+  <script type="module" src="./entry-H5FTQNPH.js"></script>
+</head>
+<body>
+<div id="opening" role="status" style="margin:15vh auto;text-align:center;color:#426085;font:15px system-ui,sans-serif">正在打开校园导览…　<a href="">重新加载</a></div>
+<noscript>请开启 JavaScript 来浏览校园导览。</noscript>
+<template id="guidePage" data-src="./guide-RJP3WE25.js" data-style="./guide-4FSUGVWF.css">
+<main id="guide" data-mode="browse" data-warm-src="./scene-warm-W66FS7DY.js">
+  <header class="mast">
+    <button id="brandHome" aria-label="天津商业大学，返回导览首页"><span class="logo" aria-hidden="true"></span></button>
+    <h1>北辰校区<small>校园导览</small></h1>
+    <button class="symbol help" data-help title="关于校园导览" aria-label="关于校园导览" data-i="Info"></button>
+    <button class="small3d" data-scene="3d"><span data-i="Box"></span><b id="mobileWarm">3D 校园</b></button>
+  </header>
+  <section class="finder" aria-label="查找地点">
+    <form id="searchBar" role="search" autocomplete="off">
+      <button type="button" class="symbol" id="guideBack" data-back aria-label="返回上一层" hidden data-i="ArrowLeft"></button>
+      <span id="magnifier" data-i="Search"></span>
+      <input type="search" id="query" aria-label="搜索校园地点" placeholder="搜索地点、楼号或简称" enterkeyhint="search" maxlength="64" spellcheck="false" aria-controls="results">
+      <button type="button" class="symbol" id="clear" aria-label="清空搜索" hidden data-i="X"></button>
+      <kbd id="hintKey">/</kbd>
+    </form>
+    <nav id="kinds" aria-label="地点分类"></nav>
+  </section>
+  <section id="guideMap" aria-label="北辰校区平面示意图" data-state="loading" data-map-src="./guide-map-6W22NAQV.js">
+    <div id="mapStage" tabindex="0" role="region" aria-label="校园地图，可拖动、双指缩放，也可用方向键平移和加减键缩放">
+      <canvas id="terrain" aria-hidden="true"></canvas>
+      <svg id="overlay" aria-hidden="true">
+        <g id="routePath" hidden><path id="routeBorder"></path><path id="routeLine"></path><path id="routeArrows"></path></g>
+      </svg>
+      <div id="mapLabels"></div>
+    </div>
+    <div id="mapState" role="status"><span>正在绘制校园地图…</span><button id="retryMap" hidden>重试地图</button></div>
+    <div id="warmBadge" hidden>
+      <button id="warmInfo" data-scene="3d"><span class="warmRing"></span><span id="warmText"></span></button>
+      <button id="quickWarm" type="button"></button>
+    </div>
+    <a id="movieEntry" href="./film/" aria-label="观看 29 秒校园短片《天商一日》">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#eeddbe"/><path d="M10 7.7v8.6L17 12z" fill="#152d49"/></svg>
+      天商一日<span>00:29</span>
+    </a>
+    <div id="compass" aria-label="上方为北">
+      <svg width="27" height="43" viewBox="0 0 27 43" aria-hidden="true">
+        <text x="13.5" y="12" text-anchor="middle" fill="#294762" font-size="13" font-weight="750">N</text>
+        <path d="M13.5 16 5 39l8.5-5z" fill="#d0574c"/><path d="M13.5 16 22 39l-8.5-5z" fill="#943d42"/>
+      </svg>
+    </div>
+    <div id="mapControls" role="group" aria-label="地图工具">
+      <button data-map="fit" class="symbol" title="定位所选地点或显示全校" aria-label="定位所选地点或显示全校" data-i="LocateFixed"></button>
+      <div>
+        <button data-map="in" class="symbol" title="放大地图" aria-label="放大地图" data-i="Plus"></button>
+        <button data-map="out" class="symbol" title="缩小地图" aria-label="缩小地图" data-i="Minus"></button>
+      </div>
+    </div>
+    <div id="mapScale" aria-hidden="true"></div>
+    <div id="attribution"><button data-help>非官方导览</button><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></div>
+  </section>
+  <aside id="tray" aria-label="校园地点及路线">
+    <div id="scrollPane">
+      <section id="discover">
+        <button id="example" data-cmd="example" aria-label="查看主校门到图书馆的模拟步行路线">
+          <svg class="routeArt" viewBox="0 0 158 116" aria-hidden="true">
+            <defs>
+              <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#6498d9"/><stop offset="1" stop-color="#d6eafa"/></linearGradient>
+              <pattern id="windows" width="6" height="7" patternUnits="userSpaceOnUse">
+                <rect width="6" height="7" fill="#c0dcf7"/><path d="M1 1H5V6H1Z" fill="#709fce"/>
+              </pattern>
+            </defs>
+            <circle cx="104" cy="54" r="42" fill="#f7fbff"/>
+            <path d="m0 114 82-31 76 8v25H0" fill="#c8dff1"/>
+            <path d="m29 108 13-15 87-13 25 18-34 10" fill="#aacbeb"/>
+            <g stroke-linejoin="round" stroke="#86afd7" stroke-width=".8">
+              <path d="M37 98V62l45-9v46z" fill="#e5f3ff"/>
+              <path d="M42 95V67l35-7v33z" fill="url(#windows)"/>
+              <path d="M123 96V44l35 15v39z" fill="#93bce1"/>
+              <path d="M139 63v27l19 4V71z" fill="url(#windows)"/>
+              <path d="M72 100V41l50-10 15 7v59z" fill="#f5fbff"/>
+              <path d="M122 31v66h15V38z" fill="#abd0ed"/>
+              <path d="M85 96V53l25-4v47z" fill="url(#glass)"/>
+              <path d="M92 52v43m6-44v44m6-45v45M85 60l25-4m-25 11 25-4m-25 11 25-4m-25 11 25-3" fill="none" stroke="#effaff"/>
+              <path d="M87 100V87h22v13M81 83l33-2-5 6-22 1" fill="#638fc0"/>
+              <path d="M70 42v-4l52-11 17 7v5l-17-7z" fill="#c0dcf7"/>
+              <path d="M81 100h36l15 13H59z" fill="#f0f8ff"/>
+              <path d="M76 103h43m-49 4h54" fill="none"/>
+            </g>
+            <path d="M5 108C0 92 13 83 22 89c-3-15 13-15 18-8 6-10 21-5 20 5 12-4 14 6 13 12l-22 10z" fill="#8ec9be"/>
+            <path d="M23 105c6-9 12-6 15-7-3-11 13-17 19-9 3-9 17-5 17 5l-17 11zM122 102c-8-13 3-21 11-17-5-17 17-22 20-8l5-1v40z" fill="#61b1a4"/>
+            <path d="m14 112 47-7m62 1 35 10" stroke="#63a599" stroke-width="3"/>
+          </svg>
+          <span class="eyeline"><span data-i="Route"></span>推荐路线</span>
+          <strong>主校门 <span data-i="ArrowRight"></span> 图书馆</strong>
+          <span id="sampleMeta"></span>
+        </button>
+        <div class="sectionTitle"><h2>常用地点</h2><button data-kind="all" id="viewAll"></button></div>
+        <div id="popular"></div>
+      </section>
+      <section id="matches" hidden>
+        <div class="sectionTitle"><h2 id="matchTitle"></h2><small id="count" role="status"></small></div>
+        <div id="results"></div>
+      </section>
+      <section id="selection" hidden></section>
+      <section id="directions" hidden></section>
+    </div>
+  </aside>
+  <footer class="guideFooter">
+    <button class="primary openWorld" data-scene="3d"><span data-i="Box"></span>进入 3D 校园<span data-i="ArrowUpRight"></span></button>
+    <small id="footerWarm">地图就绪后自动准备 3D，可随时暂停</small>
+  </footer>
+</main>
+<dialog class="guideDialog" id="launch" aria-labelledby="launchTitle">
+  <span class="cube" data-i="Box"></span>
+  <h2 id="launchTitle">进入 3D 校园</h2>
+  <strong id="sceneTarget"></strong>
+  <div id="warmPanel">
+    <div><span id="warmDetail"></span><button id="toggleWarm" type="button"></button></div>
+    <progress id="warmBar" max="100" value="0" aria-label="室外三维资源准备进度"></progress>
+  </div>
+  <p id="warmNote">首次进入三维约需下载 29 MB。室内空间另行加载。</p>
+  <form method="dialog" class="actions">
+    <button value="stay" autofocus>留在导览</button>
+    <button value="open" class="primary" id="confirm3d">进入 3D</button>
+  </form>
+</dialog>
+<dialog class="guideDialog" id="openingScene" aria-labelledby="openingTitle">
+  <h2 id="openingTitle">正在打开 3D 校园…</h2>
+  <p>已准备好的资源会直接使用。</p>
+  <form method="dialog" class="actions"><button id="cancelOpening">取消，留在导览</button></form>
+</dialog>
+<dialog class="guideDialog" id="guideAbout" aria-labelledby="aboutTitle">
+  <h2 id="aboutTitle">关于这张地图</h2>
+  <p>天津商业大学北辰校区非官方导览。建筑、道路与出入口为示意，施工和通行情况请以学校最新通知及现场指引为准。步行时间按每分钟约 75 米估算。</p>
+  <p>地图参考学校公开资料及 OpenStreetMap 数据。先查地点、看模拟路线，无需使用定位。地图就绪后自动准备室外三维资源。点 3D 入口可暂停，室内按需加载。</p>
+  <div class="sources">
+    <a href="https://www.tjcu.edu.cn/index/xywh/xydt.htm" target="_blank" rel="noopener noreferrer">校方平面图 ↗</a>
+    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
+    <a href="./campus-data.zip" download="TJCU-map-data.zip">地图数据 · ODbL</a>
+    <a href="./credits.txt" download="TJCU-credits.txt">署名及开源许可</a>
+  </div>
+  <form method="dialog"><button class="primary">返回导览</button></form>
+</dialog>
+
+</template>
+<template id="campusPage" data-deps="./chunk-BSG7RMTV.js ./chunk-QIGB5TNF.js" data-src="./main-UVJXF3V7.js" data-style="./campus-VNYCC3G6.css">
+<main id="app">
+  <canvas id="view" tabindex="0" aria-label="天津商业大学三维地图，拖动平移，右键旋转，滚轮缩放"></canvas>
+  <div id="marks"></div>
+  <div id="vignette"></div>
+  <div class="hud" id="mapHud">
+    <header class="brand glass" id="brand">
+      <button id="homeLogo" aria-label="天津商业大学，返回全校视角" title="返回全校视角"><span class="logo"></span></button>
+      <span class="divider"></span>
+      <form id="searchBar" autocomplete="off" role="search">
+        <span data-i="Search"></span>
+        <input type="search" id="query" placeholder="搜索校园地点" aria-label="搜索校园地点" maxlength="64">
+        <button type="button" id="clear" title="清除搜索" hidden data-i="X"></button>
+        <kbd id="slash">/</kbd>
+      </form>
+    </header>
+    <div id="results" class="glass pop" hidden></div>
+    <aside id="selection" class="glass pop" hidden></aside>
+    <div id="toolbar">
+      <a class="glass toGuide" id="guideHome" href="./" title="返回轻量校园导览"><span data-i="Map"></span>导览</a>
+      <button class="glass" id="time" aria-label="设置光照时间"><span class="sun-icon" data-i="Sun"></span><span id="hour">08:45</span><span data-i="ChevronDown"></span></button>
+      <div id="tools" class="glass">
+        <button id="layers" title="显示设置" aria-label="显示设置" data-i="Layers"></button>
+        <button id="full" title="全屏" aria-label="全屏" data-i="Maximize"></button>
+        <button id="info" title="游览帮助与资料来源" aria-label="游览帮助与资料来源" data-i="Info"></button>
+      </div>
+    </div>
+    <div id="settings" class="glass pop" hidden></div>
+    <div id="rightRail">
+      <button class="glass compass" id="north" title="正北朝上" aria-label="正北朝上">
+        <svg viewBox="0 0 50 50" width="50" height="50" id="dial" aria-hidden="true">
+          <g stroke="#adbdc9" stroke-width="1.15"><path d="M5 25h3m34 0h3M25 42v3M11 11l2 2m24 24 2 2M11 39l2-2m24-24 2-2"/></g>
+          <text x="25" y="10" text-anchor="middle" font-size="9.2" font-weight="750" fill="#294064">N</text>
+          <path d="m25 12 6 14-6-2.5L19 26Z" fill="#e14f43"/>
+          <path d="m25 39 6-13-6 2-6-2Z" fill="#354968"/>
+        </svg>
+      </button>
+      <div class="glass stack">
+        <button id="viewMode" title="切换平面视图">2D</button>
+        <button id="perspective" title="调整俯仰角" aria-label="调整俯仰角" data-i="Orbit"></button>
+        <button id="reset" title="全校视角" aria-label="全校视角" data-i="LocateFixed"></button>
+      </div>
+      <div class="glass stack">
+        <button id="zoomIn" title="放大" aria-label="放大" data-i="Plus"></button>
+        <button id="zoomOut" title="缩小" aria-label="缩小" data-i="Minus"></button>
+      </div>
+    </div>
+    <div id="bottomActions">
+      <button class="action" id="start" title="选择漫游路线"><span data-i="Route"></span>校园漫游<span data-i="ChevronUp"></span></button>
+      <button class="glass" id="inside" title="室内空间"><span data-i="Box"></span>室内</button>
+    </div>
+    <div id="categories" class="glass" role="group" aria-label="地点分类"></div>
+    <div id="drawer" class="glass pop" hidden></div>
+    <div id="scale"><span></span></div>
+    <a id="credit" href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer" target="_blank">© OpenStreetMap contributors</a>
+  </div>
+  <div id="tour" class="glass" hidden></div>
+  <div id="lookDot" hidden aria-hidden="true"></div>
+  <div id="roomHud" hidden>
+    <div id="interiorTitle" class="glass"></div>
+    <div id="fieldTools">
+      <button id="lookOptions" class="glass" type="button" title="漫游设置 (O)" aria-keyshortcuts="O" aria-haspopup="dialog" aria-controls="lookPanel">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 7h8m6 0h4M3 17h4m6 0h8"/><circle cx="14" cy="7" r="3"/><circle cx="10" cy="17" r="3"/>
+        </svg>设置
+      </button>
+    </div>
+    <div id="lookStatus" hidden role="status"></div>
+    <div id="interiorControls" class="glass"></div>
+    <div id="joy" hidden><span></span></div>
+  </div>
+  <button id="zoneRetry" hidden>部分细节未加载，点此重试</button>
+  <div id="toast" role="status" hidden></div>
+  <div id="loading">
+    <span class="logo"></span>
+    <span class="progress"></span>
+    <span class="status">正在加载校园</span>
+    <span id="zoneProgress" hidden></span>
+    <a id="cancelCampus" class="toGuide" href="./">取消加载，返回导览</a>
+  </div>
+</main>
+<dialog id="about" class="glass"></dialog>
+<dialog id="lookPanel" class="glass" aria-labelledby="lookTitle">
+  <header>
+    <h2 id="lookTitle">漫游设置</h2>
+    <button type="button" id="lookFull" hidden><span data-i="Maximize"></span><span>全屏</span></button>
+    <button class="close" type="button" aria-label="关闭" data-close data-i="X" autofocus></button>
+  </header>
+  <p id="screenNotice" role="status" hidden>当前窗口无法切换全屏，可以继续在窗口内游览。</p>
+  <div class="lookBody">
+    <div class="lookPresets">
+      <div class="presetHeading">
+        <strong>操作预设</strong>
+        <span id="currentCustom" hidden>已自定义</span>
+        <button type="button" id="loadCustom" hidden>恢复我的设置</button>
+      </div>
+      <div class="presetChoices" role="group" aria-label="操作预设">
+        <button type="button" data-preset="standard" aria-pressed="true">
+          <strong>标准<small>默认</small></strong><span>原速行走，转向灵活</span>
+        </button>
+        <button type="button" data-preset="gentle" aria-pressed="false">
+          <strong>舒缓</strong><span>慢速起步，转向轻柔</span>
+        </button>
+      </div>
+    </div>
+    <div class="lookGroups">
+      <details id="moveSettings" name="lookGroup">
+        <summary><span data-i="Footprints"></span>移动速度<span id="moveSummary"></span><span data-i="ChevronDown"></span></summary>
+        <div class="lookFields">
+          <label for="walkGain">步行速度<output for="walkGain"></output></label>
+          <input id="walkGain" type="range" min="25" max="150" step="5">
+          <label for="boostGain">Shift 加速幅度<output for="boostGain"></output></label>
+          <input id="boostGain" type="range" min="0" max="150" step="5">
+          <div class="lookRow">柔和起步<button type="button" class="switch" role="switch" id="softStart" aria-label="柔和起步" aria-checked="false"></button></div>
+          <p id="moveHelp"></p>
+        </div>
+      </details>
+      <details id="cameraSettings" name="lookGroup">
+        <summary><span data-i="Orbit"></span>视角与转向<span id="viewSummary"></span><span data-i="ChevronDown"></span></summary>
+        <div class="lookFields">
+          <label for="mouseGain">鼠标灵敏度<output for="mouseGain"></output></label>
+          <input id="mouseGain" type="range" min="25" max="250" step="5">
+          <label for="touchGain">触屏灵敏度<output for="touchGain"></output></label>
+          <input id="touchGain" type="range" min="25" max="250" step="5">
+          <label for="pitchGain">上下转向灵敏度<output for="pitchGain"></output></label>
+          <input id="pitchGain" type="range" min="25" max="150" step="5">
+          <label for="fovGain">基础视野<output for="fovGain"></output></label>
+          <input id="fovGain" type="range" min="-12" max="6" step="1">
+          <button type="button" id="resetGain"><span data-i="RotateCcw"></span>重置灵敏度</button>
+        </div>
+      </details>
+      <details id="displaySettings" name="lookGroup">
+        <summary><span data-i="Eye"></span>显示与舒适<span id="displaySummary"></span><span data-i="ChevronDown"></span></summary>
+        <div class="lookFields">
+          <div class="lookRow">舒适模式<button type="button" class="switch" role="switch" id="lookComfort" aria-label="舒适模式" aria-checked="true"></button></div>
+          <p>减轻上下转动和自动运镜，步行速度保持不变。</p>
+          <div class="lookRow">中心准星
+            <div class="reticles" role="group" aria-label="中心准星">
+              <button type="button" data-reticle="dot">圆点</button>
+              <button type="button" data-reticle="cross">十字</button>
+              <button type="button" data-reticle="off">关闭</button>
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+    <p id="lookHelp"></p>
+  </div>
+  <footer>
+    <button type="button" id="levelView"><span data-i="LocateFixed"></span>恢复平视</button>
+    <button type="button" id="mouseLook" aria-keyshortcuts="V"><span data-i="MousePointer2"></span>跟随鼠标</button>
+    <button type="button" id="lookDone" data-close>完成</button>
+  </footer>
+</dialog>
+</template>
+</body></html>
+
